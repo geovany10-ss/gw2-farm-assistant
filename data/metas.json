@@ -1,0 +1,60 @@
+[
+  {
+    "nome": "Dragonstorm",
+    "tipo": "fixo",
+    "intervalo_minutos": 120,
+    "duracao_minutos": 20,
+    "gold": 15
+  },
+  {
+    "nome": "Tequatl",
+    "tipo": "fixo",
+    "intervalo_minutos": 120,
+    "duracao_minutos": 15,
+    "gold": 10
+  },
+  {
+    "nome": "Dragon's End",
+    "tipo": "fixo",
+    "intervalo_minutos": 120,
+    "duracao_minutos": 30,
+    "gold": 25
+  },
+  {
+    "nome": "Battle for Jade Sea",
+    "tipo": "fixo",
+    "intervalo_minutos": 120,
+    "duracao_minutos": 30,
+    "gold": 22
+  },
+  {
+    "nome": "Dragonfall",
+    "tipo": "lfg",
+    "duracao_minutos": 60,
+    "gold": 30
+  },
+  {
+    "nome": "Drizzlewood Coast",
+    "tipo": "lfg",
+    "duracao_minutos": 60,
+    "gold": 32
+  },
+  {
+    "nome": "Fractals T4",
+    "tipo": "diario",
+    "duracao_minutos": 40,
+    "gold": 25
+  },
+  {
+    "nome": "Strikes",
+    "tipo": "diario",
+    "duracao_minutos": 30,
+    "gold": 20
+  },
+  {
+    "nome": "Raids",
+    "tipo": "semanal",
+    "duracao_minutos": 120,
+    "gold": 60
+  }
+]

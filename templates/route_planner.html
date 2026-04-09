@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Planner</title>
+</head>
+<body>
+    <h1>Route Planner</h1>
+
+    <form method="POST">
+        <label for="horario_inicio">Horário de início:</label>
+        <input type="time" name="horario_inicio" id="horario_inicio" required>
+        <br><br>
+
+        <label for="tempo_disponivel">Tempo disponível:</label>
+        <select name="tempo_disponivel" id="tempo_disponivel" required>
+            <option value="30">30 minutos</option>
+            <option value="60">1 hora</option>
+            <option value="90">1 hora e 30 minutos</option>
+            <option value="120">2 horas</option>
+            <option value="150">2 horas e 30 minutos</option>
+            <option value="180">3 horas</option>
+            <option value="240">4 horas</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Planejar rota</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resumo</h2>
+        <p><strong>Horário inicial:</strong> {{ resultado.horario_inicio }}</p>
+        <p><strong>Tempo disponível:</strong> {{ resultado.tempo_disponivel }} minutos</p>
+        <p><strong>Gold total estimado:</strong> {{ gold_total }}g</p>
+        <p><strong>Tempo restante:</strong> {{ tempo_restante }} minutos</p>
+
+        <h2>Rota sugerida</h2>
+        {% if rota_sugerida %}
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Início</th>
+                        <th>Fim</th>
+                        <th>Conteúdo</th>
+                        <th>Tipo</th>
+                        <th>Duração</th>
+                        <th>Gold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in rota_sugerida %}
+                    <tr>
+                        <td>{{ item.inicio }}</td>
+                        <td>{{ item.fim }}</td>
+                        <td>{{ item.nome }}</td>
+                        <td>{{ item.tipo }}</td>
+                        <td>{{ item.duracao }} min</td>
+                        <td>{{ item.gold }}g</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nenhuma rota encontrada para esse tempo.</p>
+        {% endif %}
+    {% endif %}
+
+    <h2>Metas disponíveis</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Duração</th>
+                <th>Gold</th>
+                <th>Intervalo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for meta in metas %}
+            <tr>
+                <td>{{ meta.nome }}</td>
+                <td>{{ meta.tipo }}</td>
+                <td>{{ meta.duracao_minutos }} min</td>
+                <td>{{ meta.gold }}g</td>
+                <td>
+                    {% if meta.intervalo_minutos is defined %}
+                        {{ meta.intervalo_minutos }} min
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/">Voltar para a página inicial</a>
+</body>
+</html>

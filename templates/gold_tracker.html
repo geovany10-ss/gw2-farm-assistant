@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Tracker</title>
+</head>
+<body>
+    <h1>Gold Tracker</h1>
+
+    <form method="POST">
+        <label for="horas_por_dia">Horas jogadas por dia:</label>
+        <select name="horas_por_dia" id="horas_por_dia" required>
+            {% for hora in hour_options %}
+                <option value="{{ hora }}">{{ hora }} horas</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="dias_por_semana">Dias jogados por semana:</label>
+        <select name="dias_por_semana" id="dias_por_semana" required>
+            {% for dia in day_options %}
+                <option value="{{ dia }}">{{ dia }} dia(s)</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="conteudo">Escolha o conteúdo:</label>
+        <select name="conteudo" id="conteudo" required>
+            {% for nome_conteudo in farm_data.keys() %}
+                <option value="{{ nome_conteudo }}">{{ nome_conteudo }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resultado Principal</h2>
+        <p><strong>Conteúdo escolhido:</strong> {{ resultado.conteudo }}</p>
+        <p><strong>Tipo:</strong> {{ resultado.tipo }}</p>
+
+        {% if resultado.tipo == "hora" %}
+            <p><strong>Horas por dia:</strong> {{ resultado.horas_por_dia }}</p>
+            <p><strong>Dias por semana:</strong> {{ resultado.dias_por_semana }}</p>
+            <p><strong>Gold por hora:</strong> {{ resultado.gold_por_hora }}g</p>
+            <p><strong>Gold por dia:</strong> {{ resultado.gold_diario }}g</p>
+            <p><strong>Gold por semana:</strong> {{ resultado.gold_semanal }}g</p>
+        {% else %}
+            <p><strong>Gold semanal fixo:</strong> {{ resultado.gold_semanal }}g</p>
+        {% endif %}
+
+        <h2>Comparação entre conteúdos</h2>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Conteúdo</th>
+                    <th>Tipo</th>
+                    <th>Base de Gold</th>
+                    <th>Gold por dia</th>
+                    <th>Gold por semana</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in comparacao %}
+                <tr>
+                    <td>{{ item.conteudo }}</td>
+                    <td>{{ item.tipo }}</td>
+                    <td>{{ item.gold_base }}</td>
+                    <td>{{ item.gold_diario }}</td>
+                    <td>{{ item.gold_semanal }}g</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <br>
+    <a href="/">Voltar para a página inicial</a>
+</body>
+</html>
